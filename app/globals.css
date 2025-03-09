@@ -124,7 +124,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
   }
 }
 
@@ -135,6 +135,13 @@
   @media (width >= theme(--breakpoint-sm)) {
     padding-inline: 2rem;
   }
+}
+body {
+  font-feature-settings: "ss01";
+  background: url("../public/pattern.svg"),
+    linear-gradient(rgba(58, 58, 58, 1) 0%, rgba(10, 10, 10, 1) 15%);
+  background-blend-mode: color-burn;
+  background-size: 15%;
 }
 
 .bg-parch {
@@ -147,6 +154,12 @@
   background-clip: text;
 }
 
-.bg-image {
-  background-image: url("/public/background.jpg");
+.text-blue-parch {
+  color: #0d40bf;
+}
+
+.border-parch:hover {
+  background: linear-gradient(var(--background), var(--background)) padding-box,
+    linear-gradient(to right, #21c796, #0385ce, #0d40bf) border-box;
+  border: 1px solid transparent;
 }

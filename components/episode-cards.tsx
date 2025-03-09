@@ -71,7 +71,7 @@ export function EpisodeCards() {
           {episodes.map((episode) => (
             <Card
               key={episode.id}
-              className="flex flex-col overflow-hidden pt-0"
+              className="flex flex-col overflow-hidden pt-0 border-parch"
             >
               <div className="aspect-video w-full overflow-hidden">
                 <Image

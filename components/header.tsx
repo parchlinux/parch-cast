@@ -6,8 +6,8 @@ import Image from "next/image";
 
 export default function Header() {
   return (
-    <div className="container mx-auto px-4 md:px-6 lg:px-8">
-      <header className="flex h-20 w-full shrink-0 items-center justify-between">
+    <div className="mx-auto px-4 md:px-6 lg:px-8 fixed w-full z-10">
+      <header className="container flex h-20 w-full shrink-0 items-center justify-between">
         <div className="flex gap-2">
           <Button variant="ghost" className="px-2 py-1">
             <Menu />
@@ -18,8 +18,11 @@ export default function Header() {
             جستجو
           </Button>
         </div>
-        <div>
-          <Image src={"/logo.png"} width={45} height={45} alt="logo" />
+        <div className="flex items-center">
+          <Image src={"/logo.png"} width={30} height={30} alt="logo" />
+          <h1 className="font-bold tracking-tighter leading-normal pe-2 text-xl text-parch">
+            پارچ کست
+          </h1>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" className="px-2 py-1">

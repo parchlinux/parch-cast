@@ -5,6 +5,15 @@ export function AboutPodcast() {
     <section className="bg-muted/50 py-12 md:py-16 lg:py-20">
       <div className="container px-4 md:px-6">
         <div className="grid gap-6 lg:grid-cols-2 lg:gap-12">
+          <div className="space-y-4 ml-auto">
+            <Image
+              src="https://picsum.photos/450/450"
+              alt="Podcast Cover Art"
+              width={450}
+              height={450}
+              className="rounded-xl"
+            />
+          </div>
           <div className="space-y-4 flex flex-col justify-center">
             <h2 className="text-3xl font-bold tracking-tight text-parch leading-normal">
               درباره پادکست
@@ -65,15 +74,6 @@ export function AboutPodcast() {
                 </CardContent>
               </Card>
             </div> */}
-          </div>
-          <div className="space-y-4 mr-auto">
-            <Image
-              src="https://picsum.photos/450/450"
-              alt="Podcast Cover Art"
-              width={450}
-              height={450}
-              className="rounded-xl"
-            />
           </div>
         </div>
       </div>
