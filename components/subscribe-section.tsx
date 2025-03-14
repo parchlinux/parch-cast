@@ -4,7 +4,7 @@ import { Headphones, Mail } from "lucide-react";
 
 export function SubscribeSection() {
   return (
-    <section className="py-12 md:py-16 lg:py-20 border-b">
+    <section className="container py-12 md:py-16 lg:py-20 border-b">
       <div className="container px-4 md:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <div className="flex justify-center">
