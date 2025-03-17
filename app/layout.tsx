@@ -1,5 +1,5 @@
+import FooterSection from "@/components/footer-section";
 import Header from "@/components/header";
-import FooterSection from "@/components/sections/footer/default";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";

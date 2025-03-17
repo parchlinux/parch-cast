@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <main className="min-h-screen">
       <PodcastHero />
-      <EpisodeCards />
+      <EpisodeCards section="main" />
       <AboutPodcast />
       <SubscribeSection />
     </main>

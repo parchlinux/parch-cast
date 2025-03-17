@@ -1,3 +1,4 @@
+import { EpisodeCards } from "@/components/episode-cards";
 import { PodcastPlayer } from "@/components/podcast-player";
 import {
   Breadcrumb,
@@ -8,8 +9,9 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
-import { Calendar, Clock, User } from "lucide-react";
+import { Calendar, CircleDot, Clock, User } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Podcast() {
   return (
@@ -44,8 +46,8 @@ export default function Podcast() {
                     قسمت اول: داستان پارچ
                   </h1>{" "}
                   <div className="flex gap-5">
-                    <div className="rounded-xl p-6 bg-muted/100">
-                      <p className="text-muted-foreground md:text-lg">
+                    <div className="rounded-xl p-5 bg-muted/100">
+                      <p className="text-muted-foreground md:text-lg text-justify">
                         پادکست “پارچ کست” یک برنامه صوتی جذاب و متنوع است که به
                         بررسی موضوعات مختلف فرهنگی، اجتماعی و علمی می‌پردازد.
                         این پادکست با میزبانی متخصصان و مهمانان مختلف، تلاش
@@ -57,15 +59,15 @@ export default function Podcast() {
                       </p>
                     </div>
                     <div className="flex flex-col w-full gap-3">
-                      <div className="flex items-center gap-1 text-sm">
+                      <div className="flex items-center gap-1 text-sm text-slate-300">
                         <Calendar size={18} className="text-gray-400" /> تاریخ
                         انتشار: 11 اسفند 1403
                       </div>
-                      <div className="flex items-center gap-1 text-sm">
+                      <div className="flex items-center gap-1 text-sm text-slate-300">
                         <Clock size={18} className="text-gray-400" /> مدت زمان:
                         64 دقیقه
                       </div>
-                      <div className="flex items-center gap-1 text-sm">
+                      <div className="flex items-center gap-1 text-sm text-slate-300">
                         <User size={18} className="text-gray-400" /> گویندگان:
                         Erfoux
                       </div>
@@ -81,7 +83,7 @@ export default function Podcast() {
                     <svg
                       stroke="currentColor"
                       fill="currentColor"
-                      stroke-width="0"
+                      strokeWidth="0"
                       viewBox="0 0 496 512"
                       height="20px"
                       width="20px"
@@ -94,7 +96,7 @@ export default function Podcast() {
                     <svg
                       stroke="currentColor"
                       fill="currentColor"
-                      stroke-width="0"
+                      strokeWidth="0"
                       viewBox="0 0 448 512"
                       height="20px"
                       width="20px"
@@ -109,23 +111,72 @@ export default function Podcast() {
           </div>
           <div className="grid gap-6 grid-cols-12">
             <div className="col-span-9">
-              <div className=" flex gap-4 flex-col">
-                <h3 className="text-2xl font-bold">متن کامل اپیزود</h3>
-                <div className="rounded-xl p-6 bg-muted/100">
-                  <p className="text-muted-foreground md:text-lg">
-                    پادکست “پارچ کست” یک برنامه صوتی جذاب و متنوع است که به
-                    بررسی موضوعات مختلف فرهنگی، اجتماعی و علمی می‌پردازد. این
-                    پادکست با میزبانی متخصصان و مهمانان مختلف، تلاش می‌کند تا با
-                    ارائه بحث‌ها و نظرات عمیق، شنوندگان را به تفکر وادارد و
-                    آگاهی آن‌ها را در زمینه‌های مختلف افزایش دهد. هر قسمت از
-                    “پارچ کست” با رویکردی خلاقانه و engaging تولید می‌شود و هدف
-                    آن ایجاد فضایی است که در آن گوش دادن به اطلاعات جدید همزمان
-                    با لذت و سرگرمی همراه باشد.
-                  </p>
+              <div className="flex flex-col gap-10">
+                <div className="flex gap-4 flex-col">
+                  <h2 className="text-2xl font-bold">متن کامل اپیزود</h2>
+                  <div className="rounded-xl p-5 bg-muted/100">
+                    <p className="text-muted-foreground md:text-lg text-justify">
+                      پادکست “پارچ کست” یک برنامه صوتی جذاب و متنوع است که به
+                      بررسی موضوعات مختلف فرهنگی، اجتماعی و علمی می‌پردازد. این
+                      پادکست با میزبانی متخصصان و مهمانان مختلف، تلاش می‌کند تا
+                      با ارائه بحث‌ها و نظرات عمیق، شنوندگان را به تفکر وادارد و
+                      آگاهی آن‌ها را در زمینه‌های مختلف افزایش دهد. هر قسمت از
+                      “پارچ کست” با رویکردی خلاقانه و engaging تولید می‌شود و
+                      هدف آن ایجاد فضایی است که در آن گوش دادن به اطلاعات جدید
+                      همزمان با لذت و سرگرمی همراه باشد.
+                    </p>
+                  </div>
+                </div>
+                <EpisodeCards section={"podcast"} />
+              </div>
+            </div>
+            <div className="col-span-3">
+              <div className="flex flex-col gap-3">
+                <div className="flex flex-col gap-3">
+                  <h4 className="text-lg font-bold mt-1">
+                    پرطرفدارترین اپیزودها
+                  </h4>
+                  <ul className="flex flex-col gap-1">
+                    <li>
+                      <Link
+                        href={"#"}
+                        className="flex items-center gap-1 text-sm text-slate-300"
+                      >
+                        <CircleDot size={10} />
+                        <span>داستان پارچ </span>
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href={"#"}
+                        className="flex items-center gap-1 text-sm text-slate-300"
+                      >
+                        <CircleDot size={10} />
+                        <span>داستان پارچ </span>
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href={"#"}
+                        className="flex items-center gap-1 text-sm text-slate-300"
+                      >
+                        <CircleDot size={10} />
+                        <span>داستان پارچ </span>
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href={"#"}
+                        className="flex items-center gap-1 text-sm text-slate-300"
+                      >
+                        <CircleDot size={10} />
+                        <span>داستان پارچ پارچ کست </span>
+                      </Link>
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
-            <div className="col-span-3 border">sss</div>
           </div>
         </div>
       </section>

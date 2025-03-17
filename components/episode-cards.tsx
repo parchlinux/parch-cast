@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Clock, Play } from "lucide-react";
 import Image from "next/image";
 
-export function EpisodeCards() {
+export function EpisodeCards({ section }: { section: "podcast" | "main" }) {
   // Sample episode data
   const episodes = [
     {
@@ -19,15 +19,6 @@ export function EpisodeCards() {
       description:
         "هر قسمت از “پارچ کست” با رویکردی خلاقانه و engaging تولید می‌شود و هدف آن ایجاد فضایی است که در آن گوش دادن به اطلاعات جدید همزمان با لذت و سرگرمی همراه باشد.",
       duration: "52 دقیقه",
-      date: "18 آذر, 1403",
-      image: "https://picsum.photos/200",
-    },
-    {
-      id: 2,
-      title: "قسمت دوم",
-      description:
-        "هر قسمت از “پارچ کست” با رویکردی خلاقانه و engaging تولید می‌شود و هدف آن ایجاد فضایی است که در آن گوش دادن به اطلاعات جدید همزمان با لذت و سرگرمی همراه باشد.",
-      duration: "43 دقیقه",
       date: "18 آذر, 1403",
       image: "https://picsum.photos/200",
     },
@@ -52,22 +43,36 @@ export function EpisodeCards() {
   ];
 
   return (
-    <section className="container py-12 md:py-16 lg:py-20">
-      <div className="container px-4 md:px-6">
+    <section
+      className={`${
+        section === "main" ? "container py-12 md:py-16 lg:py-20" : ""
+      }`}
+    >
+      <div className={`${section === "main" ? "container px-4 md:px-6" : ""}`}>
         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
           <div>
-            <h2 className="text-4xl font-bold tracking-tight text-parch leading-normal">
+            <h2
+              className={`${
+                section === "main"
+                  ? "text-4xl font-bold tracking-tight text-parch leading-normal"
+                  : "text-2xl font-bold"
+              }`}
+            >
               آخرین قسمت ها
             </h2>
             <p className="text-muted-foreground">
               از جدیدترین مکالمات ما مطلع شوید
             </p>
           </div>
-          <Button variant="link" className="gap-1">
+          <Button variant="link" className="gap-1 pe-0">
             مشاهده همه قسمت ها
           </Button>
         </div>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          className={`mt-8 grid gap-6 sm:grid-cols-2 ${
+            section === "main" ? "lg:grid-cols-4" : "lg:grid-cols-3"
+          }`}
+        >
           {episodes.map((episode) => (
             <Card
               key={episode.id}
