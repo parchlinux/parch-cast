@@ -141,7 +141,7 @@ body {
   background: url("../public/pattern.svg"),
     linear-gradient(rgba(58, 58, 58, 1) 0%, rgba(10, 10, 10, 1) 15%);
   background-blend-mode: color-burn;
-  background-size: 20%;
+  background-size: 22%;
 }
 
 .bg-parch {

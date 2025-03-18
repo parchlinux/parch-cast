@@ -3,6 +3,7 @@ import Header from "@/components/header";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { ThemeProvider } from "@/components/theme-provider";
 
 const Vazir = localFont({
   src: [
@@ -33,9 +34,16 @@ export default function RootLayout({
         className={`${Vazir.className} antialiased`}
         suppressHydrationWarning
       >
-        <Header />
-        {children}
-        <FooterSection />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <Header />
+          {children}
+          <FooterSection />
+        </ThemeProvider>
       </body>
     </html>
   );

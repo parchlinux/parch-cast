@@ -44,9 +44,7 @@ export function EpisodeCards({ section }: { section: "podcast" | "main" }) {
 
   return (
     <section
-      className={`${
-        section === "main" ? "container py-12 md:py-16 lg:py-20" : ""
-      }`}
+      className={`${section === "main" ? "py-12 md:py-16 lg:py-20" : ""}`}
     >
       <div className={`${section === "main" ? "container px-4 md:px-6" : ""}`}>
         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">

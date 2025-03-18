@@ -1,10 +1,11 @@
 import { Github, Instagram, Twitter, Youtube } from "lucide-react";
 import Image from "next/image";
 import { Footer, FooterBottom, FooterColumn, FooterContent } from "./ui/footer";
+import Link from "next/link";
 
 export default function FooterSection() {
   return (
-    <footer className="w-full bg-background px-4">
+    <footer className="w-full bg-background">
       <div className="mx-auto">
         <Footer>
           <FooterContent className="container">
@@ -48,18 +49,30 @@ export default function FooterSection() {
                 می‌شود که شما را به دنبال کردن آن‌ها دعوت می‌کنیم.
               </span>
               <div className="flex gap-4">
-                <div className="flex justify-center items-center w-8 h-8 rounded-full bg-gray-700">
+                <Link
+                  href={"/"}
+                  className="flex justify-center items-center w-8 h-8 rounded-full bg-gray-700 hover:bg-blue-900 transition"
+                >
                   <Github size={16} />
-                </div>
-                <div className="flex justify-center items-center w-8 h-8 rounded-full bg-gray-700">
+                </Link>
+                <Link
+                  href={"/"}
+                  className="flex justify-center items-center w-8 h-8 rounded-full bg-gray-700 hover:bg-blue-900 transition"
+                >
                   <Twitter size={16} />
-                </div>
-                <div className="flex justify-center items-center w-8 h-8 rounded-full bg-gray-700">
+                </Link>
+                <Link
+                  href={"/"}
+                  className="flex justify-center items-center w-8 h-8 rounded-full bg-gray-700 hover:bg-blue-900 transition"
+                >
                   <Instagram size={16} />
-                </div>
-                <div className="flex justify-center items-center w-8 h-8 rounded-full bg-gray-700">
+                </Link>
+                <Link
+                  href={"/"}
+                  className="flex justify-center items-center w-8 h-8 rounded-full bg-gray-700 hover:bg-blue-900 transition"
+                >
                   <Youtube size={16} />
-                </div>
+                </Link>
               </div>
             </FooterColumn>
           </FooterContent>

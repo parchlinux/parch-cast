@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Menu, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { ModeToggle } from "./mode-toggle";
+import ToggleLanguage from "./toggle-language";
 
 export default function Header() {
   return (
@@ -18,6 +20,8 @@ export default function Header() {
             <Search />
             جستجو
           </Button>
+          <ModeToggle />
+          <ToggleLanguage />
         </div>
         <Link href={"/"} className="hidden sm:flex items-center">
           <Image src={"/logo.png"} width={30} height={30} alt="logo" />
