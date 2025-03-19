@@ -165,6 +165,7 @@ body {
 }
 
 .border-parch:hover {
+  transition: 0.5s;
   background: linear-gradient(var(--background), var(--background)) padding-box,
     linear-gradient(to right, #21c796, #0385ce, #0d40bf) border-box;
   border: 1px solid transparent;
