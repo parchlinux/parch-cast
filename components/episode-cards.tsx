@@ -44,37 +44,37 @@ export function EpisodeCards({ section }: { section: "podcast" | "main" }) {
 
   return (
     <section
-      className={`${section === "main" ? "py-12 md:py-16 lg:py-20" : ""}`}
+      className={`${section === "main" ? "py-8 md:py-16 lg:py-20" : ""}`}
     >
       <div className={`${section === "main" ? "container" : ""}`}>
-        <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
+        <div className="flex items-start justify-between gap-4 flex-row md:items-center">
           <div>
             <h2
               className={`${
                 section === "main"
-                  ? "text-4xl font-bold tracking-tight text-parch leading-normal"
+                  ? "lg:text-4xl md:text-3xl text-2xl font-bold tracking-tight text-parch leading-normal"
                   : "text-2xl font-bold"
               }`}
             >
               آخرین قسمت ها
             </h2>
-            <p className="text-muted-foreground">
+            <p className="text-muted-foreground text-sm md:text-base">
               از جدیدترین مکالمات ما مطلع شوید
             </p>
           </div>
-          <Button variant="link" className="gap-1 pe-0">
+          <Button variant="link" className="gap-1 pe-0 text-xs md:text-sm">
             مشاهده همه قسمت ها
           </Button>
         </div>
         <div
-          className={`mt-8 grid md:gap-6 gap-4 grid-cols-2 ${
+          className={`mt-8 grid lg:gap-6 md:gap-4 gap-2 grid-cols-2 ${
             section === "main" ? "lg:grid-cols-4" : "lg:grid-cols-3"
           }`}
         >
           {episodes.map((episode) => (
             <Card
               key={episode.id}
-              className="flex flex-col overflow-hidden pt-0 border-parch cursor-pointer"
+              className="flex flex-col overflow-hidden pt-0 border-parch cursor-pointer md:pb-6 pb-3 md:gap-6 gap-3"
             >
               <div className="aspect-video w-full overflow-hidden">
                 <Image
@@ -85,23 +85,31 @@ export function EpisodeCards({ section }: { section: "podcast" | "main" }) {
                   className="h-full w-full object-cover transition-all hover:scale-105"
                 />
               </div>
-              <CardHeader>
-                <CardTitle>{episode.title}</CardTitle>
-                <CardDescription>{episode.date}</CardDescription>
+              <CardHeader className="md:px-6 px-2">
+                <CardTitle className="text-sm md:text-base">
+                  {episode.title}
+                </CardTitle>
+                <CardDescription className="text-xs md:text-sm">
+                  {episode.date}
+                </CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="md:px-6 px-2 text-xs md:text-sm">
                 <p className="line-clamp-3 text-sm text-muted-foreground">
                   {episode.description}
                 </p>
               </CardContent>
-              <CardFooter className="flex items-center justify-between">
-                <div className="flex items-center text-sm text-muted-foreground">
-                  <Clock className="ml-1 h-4 w-4" />
+              <CardFooter className="flex items-center justify-between md:px-6 px-2">
+                <div className="flex items-center text-muted-foreground text-xs md:text-sm">
+                  <Clock className="ml-1 md:h-4 md:w-4 h-3.5 w-3.5" />
                   {episode.duration}
                 </div>
-                <Button size="sm" variant="ghost" className="gap-1">
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className="gap-1 text-xs md:text-sm"
+                >
                   پخش
-                  <Play className="h-4 w-4" />
+                  <Play className="md:h-4 md:w-4 h-3.5 w-3.5" />
                 </Button>
               </CardFooter>
             </Card>

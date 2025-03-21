@@ -24,6 +24,7 @@ export function PodcastPlayer() {
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
+    audioRef.current?.load();
 
     const updateTime = () => setCurrentTime(audio.currentTime);
     const updateDuration = () => setDuration(audio.duration);
@@ -114,7 +115,7 @@ export function PodcastPlayer() {
               value={[currentTime]}
               max={duration}
               step={1}
-              className="w-full"
+              className="w-full mx-2"
               onValueChange={(value) => {
                 if (audioRef.current) {
                   audioRef.current.currentTime = value[0];

@@ -42,7 +42,7 @@ export default function FooterSection() {
                 پارچ گیمینگ
               </a>
             </FooterColumn>
-            <FooterColumn>
+            <FooterColumn className="col-span-2 sm:col-span-3 md:col-span-1">
               <h3 className="text-md pt-1 font-semibold">ما را دنبال کنید</h3>
               <span className="text-sm text-muted-foreground text-justify">
                 مطالب بیشتر و اطلاعات گوناگونی در شبکه‌های اجتماعی رخ منتشر

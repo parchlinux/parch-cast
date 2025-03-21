@@ -4,17 +4,17 @@ import Image from "next/image";
 
 export function PodcastHero() {
   return (
-    <section className="relative pt-24 pb-16 lg:pt-36 md:pb-24">
+    <section className="relative pt-20 pb-4 md:pt-24 md:pb-16 lg:pt-36 lg::pb-24">
       <div className="container">
         <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_450px]">
           <div className="flex flex-col justify-center space-y-4">
             <div className="space-y-2">
-              <div className="flex items-center -ms-2">
+              <div className="flex items-center lg:-ms-2 mb-3 -ms-1">
                 <Image
                   src={"/logo.png"}
                   width={55}
                   height={55}
-                  className="mt-2"
+                  className="md:w-auto md:h-auto w-9 h-9 lg:mt-2"
                   alt="logo"
                 />
                 <h1 className="text-parch text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl leading-normal pe-2">
