@@ -3,7 +3,7 @@ import Image from "next/image";
 export function AboutPodcast() {
   return (
     <section className="backdrop-blur-xs py-12 md:py-16 lg:py-20">
-      <div className="container px-4 md:px-6">
+      <div className="container">
         <div className="grid gap-6 lg:grid-cols-[400px_1fr] lg:gap-12 xl:grid-cols-[450px_1fr]">
           <div className="space-y-4 ml-auto">
             <Image

@@ -46,7 +46,7 @@ export function EpisodeCards({ section }: { section: "podcast" | "main" }) {
     <section
       className={`${section === "main" ? "py-12 md:py-16 lg:py-20" : ""}`}
     >
-      <div className={`${section === "main" ? "container px-4 md:px-6" : ""}`}>
+      <div className={`${section === "main" ? "container" : ""}`}>
         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
           <div>
             <h2
@@ -67,7 +67,7 @@ export function EpisodeCards({ section }: { section: "podcast" | "main" }) {
           </Button>
         </div>
         <div
-          className={`mt-8 grid gap-6 sm:grid-cols-2 ${
+          className={`mt-8 grid md:gap-6 gap-4 grid-cols-2 ${
             section === "main" ? "lg:grid-cols-4" : "lg:grid-cols-3"
           }`}
         >

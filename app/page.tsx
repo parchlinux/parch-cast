@@ -5,7 +5,7 @@ import { SubscribeSection } from "@/components/subscribe-section";
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <main>
       <PodcastHero />
       <EpisodeCards section="main" />
       <AboutPodcast />

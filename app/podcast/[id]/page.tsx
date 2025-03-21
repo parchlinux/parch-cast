@@ -15,9 +15,9 @@ import Link from "next/link";
 
 export default function Podcast() {
   return (
-    <main className="container min-h-screen">
-      <section className="relative pt-20 pb-16 md:pt-36 md:pb-24">
-        <div className="container px-4 md:px-6">
+    <main>
+      <section className="relative pt-24 pb-16 lg:pt-36 md:pb-24">
+        <div className="container">
           <div className="grid gap-6 grid-cols-3 lg:gap-12 mb-16">
             <div className="aspect-square overflow-hidden rounded-xl bg-muted">
               <Image
