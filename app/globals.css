@@ -154,6 +154,13 @@ body {
   background-clip: text;
 }
 
+.text-parch-link:hover {
+  transition: 0.4s;
+  background: linear-gradient(90deg, #21c796 40%, #0385ce 85%, #0d40bf 120%);
+  color: transparent;
+  background-clip: text;
+}
+
 .text-blue-parch {
   color: #0d40bf;
 }

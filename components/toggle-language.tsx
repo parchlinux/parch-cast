@@ -15,8 +15,8 @@ export default function ToggleLanguage() {
       <DropdownMenuTrigger asChild>
         <Button variant="outline" className="flex items-center gap-2">
           <GlobeIcon className="h-4 w-4" />
-          <span>فارسی</span>
-          <ChevronDownIcon className="h-4 w-4" />
+          <span className="md:block hidden">فارسی</span>
+          <ChevronDownIcon className="md:block hidden h-4 w-4" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-[180px]">
