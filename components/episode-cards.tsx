@@ -53,12 +53,12 @@ export function EpisodeCards({ section }: { section: "podcast" | "main" }) {
               className={`${
                 section === "main"
                   ? "lg:text-4xl md:text-3xl text-2xl font-bold tracking-tight text-parch leading-normal"
-                  : "text-2xl font-bold"
+                  : "md:text-3xl sm:text-xl font-bold leading-normal "
               }`}
             >
               آخرین قسمت ها
             </h2>
-            <p className="text-muted-foreground text-sm md:text-base">
+            <p className="text-muted-foreground text-xs sm:text-base">
               از جدیدترین مکالمات ما مطلع شوید
             </p>
           </div>
@@ -74,7 +74,7 @@ export function EpisodeCards({ section }: { section: "podcast" | "main" }) {
           {episodes.map((episode) => (
             <Card
               key={episode.id}
-              className="flex flex-col overflow-hidden pt-0 border-parch cursor-pointer md:pb-6 pb-3 md:gap-6 gap-3"
+              className="flex flex-col overflow-hidden pt-0 border-parch cursor-pointer md:pb-6 pb-3 md:gap-6 gap-3 md:rounded-xl rounded-lg"
             >
               <div className="aspect-video w-full overflow-hidden">
                 <Image
