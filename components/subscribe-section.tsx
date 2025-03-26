@@ -23,9 +23,9 @@ export function SubscribeSection() {
             <Input
               placeholder="ایمیل خود را وارد کنید"
               type="email"
-              className="sm:min-w-[300px]"
+              className="sm:min-w-[300px] bg-background border-2 h-10 py-4"
             />
-            <Button className="bg-parch">
+            <Button className="bg-parch border" size={"lg"}>
               مشترک شوید
               <Mail className="md:mr-2 h-4 w-4" />
             </Button>

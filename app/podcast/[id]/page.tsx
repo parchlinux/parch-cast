@@ -148,7 +148,7 @@ export default function Podcast() {
                   <h4 className="sm:text-lg font-bold mt-1">
                     پرطرفدارترین اپیزودها
                   </h4>
-                  <ul className="flex flex-col gap-1">
+                  <ul className="flex flex-col md:gap-1 gap-2">
                     <li>
                       <Link
                         href={"#"}

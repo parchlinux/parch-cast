@@ -65,7 +65,7 @@ export default function Header() {
         </Link>
         {/* Right Section */}
         <div className="flex gap-2">
-          <Button variant="outline" className="bg-parch cursor-pointer">
+          <Button className="bg-parch cursor-pointer">
             <span className="md:block hidden">ورود | ثبت نام</span>
             <LogIn className="md:hidden block" />
           </Button>
