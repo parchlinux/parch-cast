@@ -29,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fa" dir="rtl" className="dark">
+    <html lang="fa" dir="rtl" className="dark" suppressHydrationWarning>
       <body
         className={`${Vazir.className} antialiased`}
         suppressHydrationWarning

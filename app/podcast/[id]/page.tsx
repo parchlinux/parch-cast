@@ -16,10 +16,10 @@ import Link from "next/link";
 export default function Podcast() {
   return (
     <main>
-      <section className="relative pt-24 pb-16 md:pt-36 md:pb-24">
-        <div className="container">
-          <div className="grid gap-6 grid-cols-3 lg:gap-12 mb-16">
-            <div className="aspect-square overflow-hidden rounded-xl bg-muted">
+      <section className="relative pt-20 sm:pt-24 pb-16 md:pt-36 md:pb-24">
+        <div className="lg:container lg:px-8 px-6">
+          <div className="grid gap-4 md:gap-6 grid-cols-3 lg:gap-12 md:mb-16 mb-8">
+            <div className="aspect-square overflow-hidden rounded-xl bg-muted col-span-3 sm:col-span-1">
               <Image
                 src="https://picsum.photos/450/450"
                 alt="Podcast Cover Art"
@@ -28,26 +28,30 @@ export default function Podcast() {
                 className="h-full w-full object-cover"
               />
             </div>
-            <div className="flex flex-col justify-center space-y-4 col-span-2">
+            <div className="flex flex-col justify-center space-y-4 sm:col-span-2 col-span-3">
               <div className="space-y-3">
                 <Breadcrumb>
                   <BreadcrumbList>
                     <BreadcrumbItem>
-                      <BreadcrumbLink>پارچ کست</BreadcrumbLink>
+                      <BreadcrumbLink className="md:tex-sm text-xs">
+                        پارچ کست
+                      </BreadcrumbLink>
                     </BreadcrumbItem>
                     <BreadcrumbSeparator />
                     <BreadcrumbItem>
-                      <BreadcrumbPage>قسمت اول</BreadcrumbPage>
+                      <BreadcrumbPage className="md:tex-sm text-xs">
+                        قسمت اول
+                      </BreadcrumbPage>
                     </BreadcrumbItem>
                   </BreadcrumbList>
                 </Breadcrumb>
                 <div className="flex flex-col gap-4">
-                  <h1 className="text-3xl font-bold sm:text-3xl leading-normal pe-2">
+                  <h1 className="md:text-3xl sm:text-xl font-bold leading-normal pe-2">
                     قسمت اول: داستان پارچ
                   </h1>{" "}
-                  <div className="flex gap-5">
-                    <div className="rounded-xl p-5 bg-muted/100">
-                      <p className="text-muted-foreground md:text-lg text-justify">
+                  <div className="flex flex-col sm:flex-row gap-5">
+                    <div className="rounded-xl md:p-5 p-4 bg-muted/100">
+                      <p className="text-muted-foreground md:text-lg text-sm text-justify">
                         پادکست “پارچ کست” یک برنامه صوتی جذاب و متنوع است که به
                         بررسی موضوعات مختلف فرهنگی، اجتماعی و علمی می‌پردازد.
                         این پادکست با میزبانی متخصصان و مهمانان مختلف، تلاش
@@ -59,17 +63,23 @@ export default function Podcast() {
                       </p>
                     </div>
                     <div className="flex flex-col w-full gap-3">
-                      <div className="flex items-center gap-1 text-sm text-slate-300">
-                        <Calendar size={18} className="text-gray-400" /> تاریخ
-                        انتشار: 11 اسفند 1403
+                      <div className="flex items-center gap-1 text-slate-300">
+                        <Calendar size={18} className="text-gray-400" />
+                        <span className="lg:text-sm text-xs text-nowrap">
+                          تاریخ انتشار: 11 اسفند 1403
+                        </span>
                       </div>
-                      <div className="flex items-center gap-1 text-sm text-slate-300">
-                        <Clock size={18} className="text-gray-400" /> مدت زمان:
-                        64 دقیقه
+                      <div className="flex items-center gap-1 text-slate-300">
+                        <Clock size={18} className="text-gray-400" />
+                        <span className="lg:text-sm text-xs text-nowrap">
+                          مدت زمان: 64 دقیقه
+                        </span>
                       </div>
-                      <div className="flex items-center gap-1 text-sm text-slate-300">
-                        <User size={18} className="text-gray-400" /> گویندگان:
-                        Erfoux
+                      <div className="flex items-center gap-1 text-slate-300">
+                        <User size={18} className="text-gray-400" />
+                        <span className="lg:text-sm text-xs text-nowrap">
+                          گویندگان: Erfoux
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -110,12 +120,14 @@ export default function Podcast() {
             </div>
           </div>
           <div className="grid gap-6 grid-cols-12">
-            <div className="col-span-9">
+            <div className="md:col-span-9 col-span-12">
               <div className="flex flex-col gap-10">
                 <div className="flex gap-4 flex-col">
-                  <h2 className="text-2xl font-bold">متن کامل اپیزود</h2>
-                  <div className="rounded-xl p-5 bg-muted/100">
-                    <p className="text-muted-foreground md:text-lg text-justify">
+                  <h2 className="md:text-3xl sm:text-xl font-bold leading-normal">
+                    متن کامل اپیزود
+                  </h2>
+                  <div className="rounded-xl md:p-5 p-4 bg-muted/100">
+                    <p className="text-muted-foreground md:text-lg text-sm text-justify">
                       پادکست “پارچ کست” یک برنامه صوتی جذاب و متنوع است که به
                       بررسی موضوعات مختلف فرهنگی، اجتماعی و علمی می‌پردازد. این
                       پادکست با میزبانی متخصصان و مهمانان مختلف، تلاش می‌کند تا
@@ -130,13 +142,13 @@ export default function Podcast() {
                 <EpisodeCards section={"podcast"} />
               </div>
             </div>
-            <div className="col-span-3">
+            <div className="md:col-span-3 col-span-12">
               <div className="flex flex-col gap-3">
                 <div className="flex flex-col gap-3">
-                  <h4 className="text-lg font-bold mt-1">
+                  <h4 className="sm:text-lg font-bold mt-1">
                     پرطرفدارترین اپیزودها
                   </h4>
-                  <ul className="flex flex-col gap-1">
+                  <ul className="flex flex-col md:gap-1 gap-2">
                     <li>
                       <Link
                         href={"#"}

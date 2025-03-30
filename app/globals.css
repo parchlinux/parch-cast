@@ -11,6 +11,8 @@
 
 :root {
   --background: oklch(1 0 0);
+  --background-main: rgba(255, 255, 255, 0.59);
+  --background-main-secondary: rgba(244, 244, 244, 1);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -47,6 +49,8 @@
 
 .dark {
   --background: oklch(0.145 0 0);
+  --background-main: rgba(72, 72, 72, 0.9);
+  --background-main-secondary: rgba(23, 23, 23, 0.96);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.145 0 0);
   --card-foreground: oklch(0.985 0 0);
@@ -139,7 +143,10 @@
 body {
   font-feature-settings: "ss01";
   background: url("../public/pattern.svg"),
-    linear-gradient(rgba(58, 58, 58, 1) 0%, rgba(10, 10, 10, 1) 15%);
+    linear-gradient(
+      var(--background-main) 0%,
+      var(--background-main-secondary) 15%
+    );
   background-blend-mode: color-burn;
   background-size: 22%;
 }
