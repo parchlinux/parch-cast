@@ -177,6 +177,8 @@ body {
   &:hover {
     transition: 0.5s;
     &::before {
+      transition: 0.5s;
+      opacity: 1;
       animation-play-state: running;
       }
     }
@@ -197,12 +199,13 @@ body {
 }
 
 .border-parch::before {
+  opacity : 0;
   content: "";
   display: block;
   background: linear-gradient(to right, #21c796, #0385ce, #0d40bf) border-box;
-  animation: rotate 6s linear infinite paused;
-  height: 35rem;
-  width: 35rem;
+  animation: rotate 4s linear infinite paused;
+  height: 30rem;
+  width: 30rem;
   position: absolute;
   z-index: 0;
 }
