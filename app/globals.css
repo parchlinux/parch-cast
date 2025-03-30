@@ -165,15 +165,55 @@ body {
   color: #0d40bf;
 }
 
-.border-parch-active {
-  background: linear-gradient(var(--background), var(--background)) padding-box,
-    linear-gradient(to right, #21c796, #0385ce, #0d40bf) border-box;
-  border: 1px solid transparent;
+.border-parch {
+  padding : 0;
+  outline:none;
+  position:relative;
+  overflow:hidden;
+  background: linear-gradient(var(--background), var(--background))  ;
+  /* border-radius = border-parch-inner(padding + border-radius), we can also use variable, but im to lazy for that :))*/
+  border-radius: 1.15rem;
+  z-index:1;
+  &:hover {
+    transition: 0.5s;
+    &::before {
+      animation-play-state: running;
+      }
+    }
+}
+
+.border-parch-inner {
+  overflow : hidden;
+  background: linear-gradient(var(--background), var(--background));
+  position: relative;
+  margin : .15rem;
+  z-index:1;
+  border-radius: 1rem;
+  @apply md:gap-6 gap-3;
 }
 
 .border-parch:hover {
   transition: 0.5s;
-  background: linear-gradient(var(--background), var(--background)) padding-box,
-    linear-gradient(to right, #21c796, #0385ce, #0d40bf) border-box;
-  border: 1px solid transparent;
 }
+
+.border-parch::before {
+  content: "";
+  display: block;
+  background: linear-gradient(to right, #21c796, #0385ce, #0d40bf) border-box;
+  animation: rotate 6s linear infinite paused;
+  height: 35rem;
+  width: 35rem;
+  position: absolute;
+  z-index: 0;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
