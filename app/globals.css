@@ -178,8 +178,6 @@ body {
   position: relative;
   overflow: hidden;
   background: linear-gradient(var(--background), var(--background));
-  /* border-radius = border-parch-inner(padding + border-radius), we can also use variable, but im to lazy for that :))*/
-  border-radius: 1.15rem;
   z-index: 1;
   &:hover {
     transition: 0.5s;
@@ -189,13 +187,24 @@ body {
       animation-play-state: running;
     }
   }
+  @apply rounded-xl;
 }
 
 .border-parch-inner {
   overflow: hidden;
   background: linear-gradient(var(--background), var(--background));
   position: relative;
-  margin: 0.15rem;
+  margin: 0.05rem;
+  z-index: 1;
+  border-radius: 1rem;
+  @apply md:gap-6 gap-3;
+}
+
+.border-parch-inner-btn {
+  overflow: hidden;
+  background: linear-gradient(var(--background), var(--background));
+  position: relative;
+  margin: 0.1rem;
   z-index: 1;
   border-radius: 1rem;
   @apply md:gap-6 gap-3;

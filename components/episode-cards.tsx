@@ -74,45 +74,45 @@ export function EpisodeCards({ section }: { section: "podcast" | "main" }) {
           {episodes.map((episode) => (
             <Card
               key={episode.id}
-              className="flex relative justify-center items-center cursor-pointer border-parch">
-             <div className="flex flex-col md:gap-6 gap-3 border-parch-inner">
-              <div className="aspect-video w-full overflow-hidden">
-                <Image
-                  src={episode.image || "/placeholder.svg"}
-                  alt={episode.title}
-                  width={200}
-                  height={200}
-                  className="h-full w-full object-cover transition-all hover:scale-105"
-                />
-              </div>
-              <CardHeader className="md:px-6 px-2">
-                <CardTitle className="text-sm md:text-base">
-                  {episode.title}
-                </CardTitle>
-                <CardDescription className="text-xs md:text-sm">
-                  {episode.date}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="md:px-6 px-2 text-xs md:text-sm">
-                <p className="line-clamp-3 text-sm text-muted-foreground">
-                  {episode.description}
-                </p>
-              </CardContent>
-              <CardFooter className="flex items-center justify-between md:px-6 px-2">
-                <div className="flex items-center text-muted-foreground text-xs md:text-sm">
-                  <Clock className="ml-1 md:h-4 md:w-4 h-3.5 w-3.5" />
-                  {episode.duration}
+              className="border-0 flex relative justify-center items-center cursor-pointer border-parch"
+            >
+              <div className="flex flex-col md:gap-6 gap-3 border-parch-inner">
+                <div className="aspect-video w-full overflow-hidden">
+                  <Image
+                    src={episode.image || "/placeholder.svg"}
+                    alt={episode.title}
+                    width={200}
+                    height={200}
+                    className="h-full w-full object-cover transition-all hover:scale-105"
+                  />
                 </div>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  className="gap-1 text-xs md:text-sm"
-                >
-                  پخش
-                  <Play className="md:h-4 md:w-4 h-3.5 w-3.5" />
-                </Button>
-              </CardFooter>
-
+                <CardHeader className="md:px-6 px-2">
+                  <CardTitle className="text-sm md:text-base">
+                    {episode.title}
+                  </CardTitle>
+                  <CardDescription className="text-xs md:text-sm">
+                    {episode.date}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="md:px-6 px-2 text-xs md:text-sm">
+                  <p className="line-clamp-3 text-sm text-muted-foreground">
+                    {episode.description}
+                  </p>
+                </CardContent>
+                <CardFooter className="flex items-center justify-between md:px-6 px-2">
+                  <div className="flex items-center text-muted-foreground text-xs md:text-sm">
+                    <Clock className="ml-1 md:h-4 md:w-4 h-3.5 w-3.5" />
+                    {episode.duration}
+                  </div>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    className="gap-1 text-xs md:text-sm"
+                  >
+                    پخش
+                    <Play className="md:h-4 md:w-4 h-3.5 w-3.5" />
+                  </Button>
+                </CardFooter>
               </div>
             </Card>
           ))}
