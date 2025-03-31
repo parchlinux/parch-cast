@@ -42,9 +42,9 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <SidebarProvider defaultOpen={false} >
+          <SidebarProvider defaultOpen={false}>
             <AppSidebar />
-            <div>
+            <div className="w-full">
               <Header />
               <div className="min-h-screen">{children}</div>
               <FooterSection />
