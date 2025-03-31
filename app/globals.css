@@ -184,3 +184,12 @@ body {
     linear-gradient(to right, #21c796, #0385ce, #0d40bf) border-box;
   border: 1px solid transparent;
 }
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
