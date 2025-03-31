@@ -74,8 +74,8 @@ export function EpisodeCards({ section }: { section: "podcast" | "main" }) {
           {episodes.map((episode) => (
             <Card
               key={episode.id}
-              className="flex flex-col overflow-hidden pt-0 border-parch cursor-pointer md:pb-6 pb-3 md:gap-6 gap-3 md:rounded-xl rounded-lg"
-            >
+              className="flex relative justify-center items-center cursor-pointer border-parch">
+             <div className="flex flex-col md:gap-6 gap-3 border-parch-inner">
               <div className="aspect-video w-full overflow-hidden">
                 <Image
                   src={episode.image || "/placeholder.svg"}
@@ -112,6 +112,8 @@ export function EpisodeCards({ section }: { section: "podcast" | "main" }) {
                   <Play className="md:h-4 md:w-4 h-3.5 w-3.5" />
                 </Button>
               </CardFooter>
+
+              </div>
             </Card>
           ))}
         </div>

@@ -35,11 +35,12 @@ export function PodcastHero() {
             <div className="flex flex-col gap-2 min-[400px]:flex-row">
               <Button
                 size="lg"
-                className="gap-2 dark:hover:bg-gray-200 dark:bg-foreground text-blue-parch cursor-pointer transition"
-                variant={"outline"}
+                className="border-parch [&::before]:!size-[12rem] cursor-pointer"
               >
-                <span>اکنون گوش کن</span>
-                <Play className="h-4 w-4" />
+                <div className="border-parch-inner !bg-white text-blue-parch flex items-center p-2 !text-black ![background:white]">
+                  <span>اکنون گوش کن</span>
+                  <Play className="h-4 w-4" />
+                </div>
               </Button>
             </div>
           </div>
