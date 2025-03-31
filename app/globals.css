@@ -173,30 +173,30 @@ body {
 }
 
 .border-parch {
-  padding : 0;
-  outline:none;
-  position:relative;
-  overflow:hidden;
-  background: linear-gradient(var(--background), var(--background))  ;
+  padding: 0;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(var(--background), var(--background));
   /* border-radius = border-parch-inner(padding + border-radius), we can also use variable, but im to lazy for that :))*/
   border-radius: 1.15rem;
-  z-index:1;
+  z-index: 1;
   &:hover {
     transition: 0.5s;
     &::before {
       transition: 0.5s;
       opacity: 1;
       animation-play-state: running;
-      }
     }
+  }
 }
 
 .border-parch-inner {
-  overflow : hidden;
+  overflow: hidden;
   background: linear-gradient(var(--background), var(--background));
   position: relative;
-  margin : .15rem;
-  z-index:1;
+  margin: 0.15rem;
+  z-index: 1;
   border-radius: 1rem;
   @apply md:gap-6 gap-3;
 }
@@ -206,7 +206,7 @@ body {
 }
 
 .border-parch::before {
-  opacity : 0;
+  opacity: 0;
   content: "";
   display: block;
   background: linear-gradient(to right, #21c796, #0385ce, #0d40bf) border-box;
@@ -226,4 +226,3 @@ body {
     transform: rotate(360deg);
   }
 }
-

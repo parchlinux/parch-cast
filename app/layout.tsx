@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { SidebarProvider } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/app-sidebar";
 
 const Vazir = localFont({
   src: [
@@ -40,9 +42,14 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <Header />
-          <div className="min-h-screen">{children}</div>
-          <FooterSection />
+          <SidebarProvider defaultOpen={false} >
+            <AppSidebar />
+            <div>
+              <Header />
+              <div className="min-h-screen">{children}</div>
+              <FooterSection />
+            </div>
+          </SidebarProvider>
         </ThemeProvider>
       </body>
     </html>
