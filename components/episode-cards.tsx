@@ -76,17 +76,17 @@ export function EpisodeCards({ section }: { section: "podcast" | "main" }) {
               key={episode.id}
               className="border-0 flex relative justify-center items-center cursor-pointer border-parch"
             >
-              <div className="flex flex-col md:gap-6 gap-3 border-parch-inner">
-                <div className="aspect-video w-full overflow-hidden">
+              <div className="flex flex-col md:gap-5 gap-3 border-parch-inner">
+                <div className="aspect-video w-full overflow-hidden md:px-4 px-2 md:pt-5 pt-2">
                   <Image
                     src={episode.image || "/placeholder.svg"}
                     alt={episode.title}
                     width={200}
                     height={200}
-                    className="h-full w-full object-cover transition-all hover:scale-105"
+                    className="h-full w-full object-cover transition-all hover:scale-105 rounded-lg"
                   />
                 </div>
-                <CardHeader className="md:px-6 px-2">
+                <CardHeader className="md:px-5 px-2">
                   <CardTitle className="text-sm md:text-base">
                     {episode.title}
                   </CardTitle>
@@ -94,12 +94,12 @@ export function EpisodeCards({ section }: { section: "podcast" | "main" }) {
                     {episode.date}
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="md:px-6 px-2 text-xs md:text-sm">
+                <CardContent className="md:px-5 px-2 text-xs md:text-sm">
                   <p className="line-clamp-3 text-sm text-muted-foreground">
                     {episode.description}
                   </p>
                 </CardContent>
-                <CardFooter className="flex items-center justify-between md:px-6 px-2">
+                <CardFooter className="flex items-center justify-between md:px-5 px-2 md:pb-5 pb-2">
                   <div className="flex items-center text-muted-foreground text-xs md:text-sm">
                     <Clock className="ml-1 md:h-4 md:w-4 h-3.5 w-3.5" />
                     {episode.duration}
