@@ -56,7 +56,7 @@ export default function Header() {
           </Button>
           <div className="md:flex hidden sm:gap-2 gap-1">
             <ModeToggle />
-            <ToggleLanguage />
+            <ToggleLanguage size={"default"} />
           </div>
         </div>
         <Link

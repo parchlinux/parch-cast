@@ -9,11 +9,19 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-export default function ToggleLanguage() {
+export default function ToggleLanguage({
+  size,
+}: {
+  size?: "default" | "sm" | "lg" | "icon";
+}) {
   return (
     <DropdownMenu dir="rtl">
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" className="flex items-center gap-2">
+        <Button
+          variant="outline"
+          className="flex items-center gap-2"
+          size={size}
+        >
           <GlobeIcon className="h-4 w-4" />
           <span className="md:block hidden">فارسی</span>
           <ChevronDownIcon className="md:block hidden h-4 w-4" />

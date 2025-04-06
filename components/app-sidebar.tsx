@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/sidebar";
 import { ModeToggle } from "./mode-toggle";
 import ToggleLanguage from "./toggle-language";
+import Image from "next/image";
 
 // Menu items.
 const items = [
@@ -47,11 +48,20 @@ export function AppSidebar() {
     <Sidebar side="right">
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Application</SidebarGroupLabel>
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center">
+              <Image src={"/logo.png"} width={25} height={25} alt="logo" />
+              <h3 className="font-bold tracking-tighter leading-normal pe-2 text-lg text-parch">
+                پارچ کست
+              </h3>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <ModeToggle />
+              <ToggleLanguage size={"icon"} />
+            </div>
+          </div>
           <SidebarGroupContent>
             <SidebarMenu>
-              <ModeToggle />
-              <ToggleLanguage />
               {items.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild>

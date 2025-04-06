@@ -55,7 +55,7 @@ export function PodcastPlayer() {
   };
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 border-t bg-background p-4">
+    <div className="fixed bottom-0 left-0 right-0 border-t bg-background md:p-4 px-0 py-3 z-10">
       <audio
         src="http://webaudioapi.com/samples/audio-tag/chrono.mp3"
         className="hidden"
