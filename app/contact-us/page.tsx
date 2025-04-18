@@ -121,7 +121,7 @@ const ContactUs = () => {
               <Input
                 id="subject"
                 name="subject"
-                placeholder="موضوع"
+                placeholder="موضوع خود را وارد کنید"
                 value={formData.subject}
                 onChange={handleChange}
               />
@@ -134,7 +134,7 @@ const ContactUs = () => {
               <Input
                 id="name"
                 name="name"
-                placeholder="نام و نام خانوادگی"
+                placeholder="نام و نام خانوادگی خود را وارد کنید"
                 value={formData.name}
                 onChange={handleChange}
               />
@@ -148,7 +148,7 @@ const ContactUs = () => {
                 id="email"
                 name="email"
                 type="email"
-                placeholder="ایمیل"
+                placeholder="ایمیل خود را وارد کنید"
                 value={formData.email}
                 onChange={handleChange}
               />
@@ -157,12 +157,12 @@ const ContactUs = () => {
               )}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="email">شماره موبایل</Label>
+              <Label htmlFor="email">شماره همراه</Label>
               <Input
                 id="email"
                 name="email"
                 type="email"
-                placeholder="شماره موبایل"
+                placeholder="شماره همراه خود را وارد کنید"
                 value={formData.email}
                 onChange={handleChange}
               />
@@ -177,7 +177,7 @@ const ContactUs = () => {
             <Textarea
               id="message"
               name="message"
-              placeholder="توضیحات"
+              placeholder="پیام خود را اینجا برای‌مان بنویسید..."
               className="min-h-32"
               value={formData.message}
               onChange={handleChange}
