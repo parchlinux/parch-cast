@@ -172,6 +172,12 @@ body {
   color: #0d40bf;
 }
 
+.border-parch-active {
+  background: linear-gradient(var(--background), var(--background)) padding-box,
+    linear-gradient(to right, #21c796, #0385ce, #0d40bf) border-box;
+  border: 1px solid transparent;
+}
+
 .border-parch {
   padding: 0;
   outline: none;
@@ -194,17 +200,17 @@ body {
   overflow: hidden;
   background: linear-gradient(var(--background), var(--background));
   position: relative;
-  margin: 0.05rem;
+  margin: 0.1rem;
   z-index: 1;
   border-radius: 1rem;
-  @apply md:gap-6 gap-3;
+  /* @apply md:gap-6 gap-3; */
 }
 
 .border-parch-inner-btn {
   overflow: hidden;
   background: linear-gradient(var(--background), var(--background));
   position: relative;
-  margin: 0.1rem;
+  margin: 0.15rem;
   z-index: 1;
   border-radius: 1rem;
   @apply md:gap-6 gap-3;
@@ -220,8 +226,8 @@ body {
   display: block;
   background: linear-gradient(to right, #21c796, #0385ce, #0d40bf) border-box;
   animation: rotate 4s linear infinite paused;
-  height: 30rem;
-  width: 30rem;
+  height: 40rem;
+  width: 40rem;
   position: absolute;
   z-index: 0;
 }

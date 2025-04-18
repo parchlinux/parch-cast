@@ -86,16 +86,16 @@ export default function Header() {
           isScrollingUp ? "opacity-100 h-auto" : "opacity-0 h-0 overflow-hidden"
         }`}
       >
-        <Link href={"/"} className="text-parch-link">
+        <Link href={"/contact-us"} className="text-parch-link">
           حمایت از پادکست
         </Link>
-        <Link href={"/"} className="text-parch-link">
+        <Link href={"/contact-us"} className="text-parch-link">
           همکاری با اسپانسر
         </Link>{" "}
-        <Link href={"/"} className="text-parch-link">
+        <Link href={"/contact-us"} className="text-parch-link">
           تماس با ما
         </Link>{" "}
-        <Link href={"/"} className="text-parch-link">
+        <Link href={"/about-us"} className="text-parch-link">
           درباره ما
         </Link>{" "}
       </div>

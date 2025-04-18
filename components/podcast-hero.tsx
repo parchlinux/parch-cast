@@ -37,9 +37,9 @@ export function PodcastHero() {
                 size="lg"
                 className="!rounded-md border-parch [&::before]:!size-[12rem] cursor-pointer"
               >
-                <div className="!rounded-md !gap-2.5 border-parch-inner-btn !bg-white text-blue-parch flex items-center p-2 !text-black ![background:white]">
+                <div className="!rounded-md !gap-2.5 border-parch-inner-btn !bg-white text-blue-parch flex items-center px-4 py-1 !text-black ![background:white] text-lg">
                   <span>اکنون گوش کن</span>
-                  <Play className="h-4 w-4" />
+                  <Play className="h-5 w-5" />
                 </div>
               </Button>
             </div>

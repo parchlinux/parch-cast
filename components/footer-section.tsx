@@ -22,30 +22,39 @@ export default function FooterSection() {
             </FooterColumn>
             <FooterColumn>
               <h3 className="text-md pt-1 font-semibold">همراه با ما</h3>
-              <a href="/" className="text-sm text-muted-foreground">
+              <Link
+                href="/contact-us"
+                className="text-sm text-muted-foreground"
+              >
                 تماس با ما
-              </a>
-              <a href="/" className="text-sm text-muted-foreground">
+              </Link>
+              <Link href="/about-us" className="text-sm text-muted-foreground">
                 درباره ما
-              </a>
-              <a href="/" className="text-sm text-muted-foreground">
+              </Link>
+              <Link
+                href="/contact-us"
+                className="text-sm text-muted-foreground"
+              >
                 حمایت از پادکست{" "}
-              </a>
-              <a href="/" className="text-sm text-muted-foreground">
+              </Link>
+              <Link
+                href="/contact-us"
+                className="text-sm text-muted-foreground"
+              >
                 همکاری اسپانسر{" "}
-              </a>
+              </Link>
             </FooterColumn>
             <FooterColumn>
               <h3 className="text-md pt-1 font-semibold">پربازدیدترین‌ها</h3>
-              <a href="/" className="text-sm text-muted-foreground">
+              <Link href="/" className="text-sm text-muted-foreground">
                 داستان پارچ
-              </a>
-              <a href="/" className="text-sm text-muted-foreground">
+              </Link>
+              <Link href="/" className="text-sm text-muted-foreground">
                 داستان پارچ کست
-              </a>
-              <a href="/" className="text-sm text-muted-foreground">
+              </Link>
+              <Link href="/" className="text-sm text-muted-foreground">
                 پارچ گیمینگ
-              </a>
+              </Link>
             </FooterColumn>
             <FooterColumn className="col-span-2 sm:col-span-3 md:col-span-1">
               <h3 className="text-md pt-1 font-semibold">ما را دنبال کنید</h3>
@@ -59,7 +68,7 @@ export default function FooterSection() {
                   className="flex justify-center items-center  rounded-full bg-gray-700 border-parch transition [&::before]:!size-[3rem]"
                 >
                   <div className="border-parch-inner flex justify-center items-center rounded-full size-[2rem]">
-                  <Github size={16} />
+                    <Github size={16} />
                   </div>
                 </Link>
                 <Link
@@ -67,7 +76,7 @@ export default function FooterSection() {
                   className="flex justify-center items-center !rounded-full bg-gray-700 border-parch transition [&::before]:!size-[3rem]"
                 >
                   <div className="border-parch-inner flex justify-center items-center !rounded-full size-[2rem]">
-                  <Twitter size={16} />
+                    <Twitter size={16} />
                   </div>
                 </Link>
                 <Link
@@ -75,7 +84,7 @@ export default function FooterSection() {
                   className="flex justify-center items-center rounded-full bg-gray-700 border-parch transition [&::before]:!size-[3rem]"
                 >
                   <div className="border-parch-inner flex justify-center items-center !rounded-full size-[2rem]">
-                  <Instagram size={16} />
+                    <Instagram size={16} />
                   </div>
                 </Link>
                 <Link
@@ -83,7 +92,7 @@ export default function FooterSection() {
                   className="flex justify-center items-center rounded-full bg-gray-700 border-parch transition [&::before]:!size-[3rem]"
                 >
                   <div className="border-parch-inner flex justify-center items-center !rounded-full size-[2rem]">
-                  <Youtube size={16} />
+                    <Youtube size={16} />
                   </div>
                 </Link>
               </div>
@@ -94,8 +103,8 @@ export default function FooterSection() {
               <div>© 2025 پارچ کست. تمامی حقوق محفوظ است</div>
 
               <div className="flex items-center gap-4">
-                <a href="/">سیاست حفظ حریم خصوصی</a>
-                <a href="/">شرایط خدمات</a>
+                <Link href="/">سیاست حفظ حریم خصوصی</Link>
+                <Link href="/">شرایط خدمات</Link>
               </div>
             </div>
           </FooterBottom>
