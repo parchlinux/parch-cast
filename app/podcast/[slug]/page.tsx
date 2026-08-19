@@ -1,5 +1,7 @@
 import { EpisodeCards } from "@/components/episode-cards";
 import { PodcastPlayer } from "@/components/podcast-player";
+import { SoundCloudEmbed } from "@/components/soundcloud-embed";
+import { SpotifyEmbed } from "@/components/spotify-embed";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -9,78 +11,108 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
+import { getAllEpisodes, getAllSlugs, getEpisode } from "@/lib/episodes";
 import { Calendar, CircleDot, Clock, User } from "lucide-react";
-import Image from "next/image";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
-export default function Podcast() {
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateStaticParams() {
+  const slugs = getAllSlugs();
+  return slugs.map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const episode = getEpisode(slug);
+  if (!episode) return {};
+
+  return {
+    title: `${episode.title} | پارچ کست`,
+    description: episode.description,
+    openGraph: {
+      title: episode.title,
+      description: episode.description,
+      images: [episode.image],
+    },
+  };
+}
+
+export default async function PodcastPage({ params }: Props) {
+  const { slug } = await params;
+  const episode = getEpisode(slug);
+
+  if (!episode) {
+    notFound();
+  }
+
+  const allEpisodes = getAllEpisodes();
+  const popularEpisodes = allEpisodes.filter((ep) => ep.featured);
+
   return (
     <main>
       <section className="relative pt-20 sm:pt-24 pb-16 md:pt-36 md:pb-24">
         <div className="lg:container lg:px-8 px-6">
           <div className="grid gap-4 md:gap-6 grid-cols-3 lg:gap-12 md:mb-16 mb-8">
             <div className="aspect-square overflow-hidden rounded-xl bg-muted col-span-3 sm:col-span-1">
-              <Image
-                src="https://picsum.photos/450/450"
-                alt="Podcast Cover Art"
-                width={450}
-                height={450}
-                className="h-full w-full object-cover"
-              />
+              {episode.soundcloudUrl && (
+                <div className="flex gap-4 flex-col">
+                  <SoundCloudEmbed url={episode.soundcloudUrl} />
+                </div>
+              )}
             </div>
             <div className="flex flex-col justify-center space-y-4 sm:col-span-2 col-span-3">
               <div className="space-y-3">
                 <Breadcrumb>
                   <BreadcrumbList>
                     <BreadcrumbItem>
-                      <BreadcrumbLink className="md:tex-sm text-xs">
+                      <BreadcrumbLink href="/" className="md:tex-sm text-xs">
                         پارچ کست
                       </BreadcrumbLink>
                     </BreadcrumbItem>
                     <BreadcrumbSeparator />
                     <BreadcrumbItem>
                       <BreadcrumbPage className="md:tex-sm text-xs">
-                        قسمت اول
+                        {episode.title}
                       </BreadcrumbPage>
                     </BreadcrumbItem>
                   </BreadcrumbList>
                 </Breadcrumb>
                 <div className="flex flex-col gap-4">
                   <h1 className="md:text-3xl sm:text-xl font-bold leading-normal pe-2">
-                    قسمت اول: داستان پارچ
-                  </h1>{" "}
+                    {episode.title}
+                  </h1>
                   <div className="flex flex-col sm:flex-row gap-5">
                     <div className="rounded-xl md:p-5 p-4 bg-muted/100">
                       <p className="text-muted-foreground md:text-lg text-sm text-justify">
-                        پادکست “پارچ کست” یک برنامه صوتی جذاب و متنوع است که به
-                        بررسی موضوعات مختلف فرهنگی، اجتماعی و علمی می‌پردازد.
-                        این پادکست با میزبانی متخصصان و مهمانان مختلف، تلاش
-                        می‌کند تا با ارائه بحث‌ها و نظرات عمیق، شنوندگان را به
-                        تفکر وادارد و آگاهی آن‌ها را در زمینه‌های مختلف افزایش
-                        دهد. هر قسمت از “پارچ کست” با رویکردی خلاقانه و engaging
-                        تولید می‌شود و هدف آن ایجاد فضایی است که در آن گوش دادن
-                        به اطلاعات جدید همزمان با لذت و سرگرمی همراه باشد.
+                        {episode.description}
                       </p>
                     </div>
                     <div className="flex flex-col w-full gap-3">
                       <div className="flex items-center gap-1 text-slate-300">
                         <Calendar size={18} className="text-gray-400" />
                         <span className="lg:text-sm text-xs text-nowrap">
-                          تاریخ انتشار: 11 اسفند 1403
+                          تاریخ انتشار: <span dir="ltr">{episode.date}</span>
                         </span>
                       </div>
                       <div className="flex items-center gap-1 text-slate-300">
                         <Clock size={18} className="text-gray-400" />
                         <span className="lg:text-sm text-xs text-nowrap">
-                          مدت زمان: 64 دقیقه
+                          مدت زمان: {episode.duration}
                         </span>
                       </div>
-                      <div className="flex items-center gap-1 text-slate-300">
-                        <User size={18} className="text-gray-400" />
-                        <span className="lg:text-sm text-xs text-nowrap">
-                          گویندگان: Erfoux
-                        </span>
-                      </div>
+                      {episode.hosts && episode.hosts.length > 0 && (
+                        <div className="flex items-center gap-1 text-slate-300">
+                          <User size={18} className="text-gray-400" />
+                          <span className="lg:text-sm text-xs text-nowrap">
+                            گویندگان: {episode.hosts.join(", ")}
+                          </span>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -122,24 +154,25 @@ export default function Podcast() {
           <div className="grid gap-6 grid-cols-12">
             <div className="md:col-span-9 col-span-12">
               <div className="flex flex-col gap-10">
-                <div className="flex gap-4 flex-col">
+                {episode.spotifyUrl && (
+                  <div className="flex gap-4 flex-col">
+                    <h2 className="md:text-3xl sm:text-xl font-bold leading-normal">
+                      Spotify
+                    </h2>
+                    <SpotifyEmbed url={episode.spotifyUrl} />
+                  </div>
+                )}
+                {/* <div className="flex gap-4 flex-col">
                   <h2 className="md:text-3xl sm:text-xl font-bold leading-normal">
                     متن کامل اپیزود
                   </h2>
                   <div className="rounded-xl md:p-5 p-4 bg-muted/100">
-                    <p className="text-muted-foreground md:text-lg text-sm text-justify">
-                      پادکست “پارچ کست” یک برنامه صوتی جذاب و متنوع است که به
-                      بررسی موضوعات مختلف فرهنگی، اجتماعی و علمی می‌پردازد. این
-                      پادکست با میزبانی متخصصان و مهمانان مختلف، تلاش می‌کند تا
-                      با ارائه بحث‌ها و نظرات عمیق، شنوندگان را به تفکر وادارد و
-                      آگاهی آن‌ها را در زمینه‌های مختلف افزایش دهد. هر قسمت از
-                      “پارچ کست” با رویکردی خلاقانه و engaging تولید می‌شود و
-                      هدف آن ایجاد فضایی است که در آن گوش دادن به اطلاعات جدید
-                      همزمان با لذت و سرگرمی همراه باشد.
-                    </p>
+                    <div className="text-muted-foreground md:text-lg text-sm text-justify prose prose-sm dark:prose-invert max-w-none">
+                      <Markdown>{episode.content}</Markdown>
+                    </div>
                   </div>
-                </div>
-                <EpisodeCards section={"podcast"} />
+                </div> */}
+                <EpisodeCards episodes={allEpisodes} section={"podcast"} />
               </div>
             </div>
             <div className="md:col-span-3 col-span-12">
@@ -149,42 +182,17 @@ export default function Podcast() {
                     پرطرفدارترین اپیزودها
                   </h4>
                   <ul className="flex flex-col md:gap-1 gap-2">
-                    <li>
-                      <Link
-                        href={"#"}
-                        className="flex items-center gap-1 text-sm text-slate-300"
-                      >
-                        <CircleDot size={10} />
-                        <span>داستان پارچ </span>
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        href={"#"}
-                        className="flex items-center gap-1 text-sm text-slate-300"
-                      >
-                        <CircleDot size={10} />
-                        <span>داستان پارچ </span>
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        href={"#"}
-                        className="flex items-center gap-1 text-sm text-slate-300"
-                      >
-                        <CircleDot size={10} />
-                        <span>داستان پارچ </span>
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        href={"#"}
-                        className="flex items-center gap-1 text-sm text-slate-300"
-                      >
-                        <CircleDot size={10} />
-                        <span>داستان پارچ پارچ کست </span>
-                      </Link>
-                    </li>
+                    {popularEpisodes.map((ep) => (
+                      <li key={ep.slug}>
+                        <Link
+                          href={`/podcast/${ep.slug}`}
+                          className="flex items-center gap-1 text-sm text-slate-300"
+                        >
+                          <CircleDot size={10} />
+                          <span>{ep.title}</span>
+                        </Link>
+                      </li>
+                    ))}
                   </ul>
                 </div>
               </div>
@@ -192,7 +200,14 @@ export default function Podcast() {
           </div>
         </div>
       </section>
-      <PodcastPlayer />
+      {episode.audioUrl && (
+        <PodcastPlayer
+          audioUrl={episode.audioUrl}
+          image={episode.image}
+          title={episode.title}
+          hosts={episode.hosts}
+        />
+      )}
     </main>
   );
 }

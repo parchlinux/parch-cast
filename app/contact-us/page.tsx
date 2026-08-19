@@ -22,7 +22,7 @@ const ContactUs = () => {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [, setIsSubmitted] = useState(false);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -51,13 +51,11 @@ const ContactUs = () => {
       message: "",
     };
 
-    // Name validation
     if (formData.name.trim().length < 2) {
       newErrors.name = "Name must be at least 2 characters";
       valid = false;
     }
 
-    // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(formData.email)) {
       newErrors.email = "Please enter a valid email address";
@@ -99,7 +97,7 @@ const ContactUs = () => {
       //     title: "Message sent!",
       //     description: "We'll get back to you as soon as possible.",
       //   });
-    } catch (error) {
+    } catch {
       //   toast({
       //     title: "Something went wrong.",
       //     description: "Your message couldn't be sent. Please try again.",
@@ -111,9 +109,9 @@ const ContactUs = () => {
   };
 
   return (
-    <main className="lg:max-w-5xl max-w-xl mx-auto pt-20 md:pt-48 lg:pt-72 px-3 sm:px-6 lg:px-0">
+    <main className="lg:max-w-5xl max-w-xl mx-auto py-20 md:py-48 px-3 sm:px-6 lg:px-0 ">
       <div className="rounded-xl border-parch-active bg-card p-6 shadow-sm w-full">
-        <h1 className="mb-6 text-3xl font-semibold text-center">تماس با ما</h1>
+        <h1 className="mb-6 text-3xl font-semibold text-center">حمایت از پادکست</h1>
         <form onSubmit={handleSubmit} className="flex flex-col space-y-6">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">

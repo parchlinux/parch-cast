@@ -14,13 +14,24 @@ import {
 import Image from "next/image";
 import { useRef, useState, useEffect } from "react";
 
-export function PodcastPlayer() {
+interface PodcastPlayerProps {
+  audioUrl: string;
+  image: string;
+  title: string;
+  hosts?: string[];
+}
+
+export function PodcastPlayer({
+  audioUrl,
+  image,
+  title,
+  hosts,
+}: PodcastPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0); // Add duration state
+  const [duration, setDuration] = useState(0);
 
-  // Update current time and duration as the audio plays
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -36,7 +47,7 @@ export function PodcastPlayer() {
       audio.removeEventListener("timeupdate", updateTime);
       audio.removeEventListener("loadedmetadata", updateDuration);
     };
-  }, []);
+  }, [audioUrl]);
 
   const handlePlaying = () => {
     if (isPlaying) {
@@ -48,7 +59,7 @@ export function PodcastPlayer() {
   };
 
   const formatTime = (time: number) => {
-    if (isNaN(time)) return "0:00"; // Handle NaN case
+    if (isNaN(time)) return "0:00";
     const minutes = Math.floor(time / 60);
     const seconds = Math.floor(time % 60);
     return `${minutes}:${seconds.toString().padStart(2, "0")}`;
@@ -57,22 +68,24 @@ export function PodcastPlayer() {
   return (
     <div className="fixed bottom-0 left-0 right-0 border-t bg-background md:p-4 px-0 py-3 z-10">
       <audio
-        src="http://webaudioapi.com/samples/audio-tag/chrono.mp3"
+        src={audioUrl}
         className="hidden"
         ref={audioRef}
       />
       <div className="mx-auto flex container items-center justify-between">
         <div className="flex items-center gap-4">
           <Image
-            src="https://picsum.photos/48"
+            src={image || "https://picsum.photos/48"}
             alt="Episode Cover"
             width={48}
             height={48}
             className="rounded-md"
           />
           <div>
-            <h4 className="text-sm font-medium">قسمت اول: داستان پارچ</h4>
-            <p className="text-xs text-muted-foreground">Efoux</p>
+            <h4 className="text-sm font-medium">{title}</h4>
+            {hosts && hosts.length > 0 && (
+              <p className="text-xs text-muted-foreground">{hosts.join(", ")}</p>
+            )}
           </div>
         </div>
         <div className="flex flex-col items-center gap-1 md:w-1/2">
@@ -109,7 +122,7 @@ export function PodcastPlayer() {
           </div>
           <div className="flex w-full items-center gap-2">
             <div className="text-xs tabular-nums text-muted-foreground">
-              {formatTime(duration)} {/* Use duration state */}
+              {formatTime(duration)}
             </div>
             <Slider
               value={[currentTime]}

@@ -22,12 +22,12 @@ export default function FooterSection() {
             </FooterColumn>
             <FooterColumn>
               <h3 className="text-md pt-1 font-semibold">همراه با ما</h3>
-              <Link
+              {/* <Link
                 href="/contact-us"
                 className="text-sm text-muted-foreground"
               >
                 تماس با ما
-              </Link>
+              </Link> */}
               <Link href="/about-us" className="text-sm text-muted-foreground">
                 درباره ما
               </Link>
@@ -37,12 +37,12 @@ export default function FooterSection() {
               >
                 حمایت از پادکست{" "}
               </Link>
-              <Link
+              {/* <Link
                 href="/contact-us"
                 className="text-sm text-muted-foreground"
               >
                 همکاری اسپانسر{" "}
-              </Link>
+              </Link> */}
             </FooterColumn>
             <FooterColumn>
               <h3 className="text-md pt-1 font-semibold">پربازدیدترین‌ها</h3>

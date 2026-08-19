@@ -15,7 +15,7 @@ export default function ToggleLanguage({
   size?: "default" | "sm" | "lg" | "icon";
 }) {
   return (
-    <DropdownMenu dir="rtl">
+    <DropdownMenu dir="rtl" modal={false}>
       <DropdownMenuTrigger asChild>
         <Button
           variant="outline"

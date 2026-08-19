@@ -10,11 +10,15 @@ import { Button } from "@/components/ui/button";
 import { Clock, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import episodes from "@/data/episodes";
+import type { Episode } from "@/lib/episodes";
 
-export function EpisodeCards({ section }: { section: "podcast" | "main" }) {
-  // Sample episode data
-
+export function EpisodeCards({
+  episodes,
+  section,
+}: {
+  episodes: Episode[];
+  section: "podcast" | "main";
+}) {
   return (
     <section
       className={`${section === "main" ? "py-8 md:py-16 lg:py-20" : ""}`}
@@ -41,15 +45,15 @@ export function EpisodeCards({ section }: { section: "podcast" | "main" }) {
         </div>
         <div
           className={`mt-8 grid lg:gap-6 md:gap-4 gap-2 grid-cols-2 ${
-            section === "main" ? "lg:grid-cols-4" : "lg:grid-cols-3"
+            section === "main" ? "lg:grid-cols-3" : "lg:grid-cols-3"
           }`}
         >
           {episodes.map((episode) => (
             <Card
-              key={episode.id}
+              key={episode.slug}
               className="border-0 flex relative justify-center items-center cursor-pointer border-parch"
             >
-              <Link href={`/podcast/${episode.id}`}>
+              <Link href={`/podcast/${episode.slug}`}>
                 <div className="flex flex-col border-parch-inner">
                   <div className="aspect-video w-full overflow-hidden md:px-4 px-2 md:py-5 py-2">
                     <Image

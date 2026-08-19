@@ -1,13 +1,11 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { LogIn, Menu, Search } from "lucide-react";
+import { Menu } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ModeToggle } from "./mode-toggle";
-import ToggleLanguage from "./toggle-language";
-import { Input } from "./ui/input";
 import { useSidebar } from "./ui/sidebar";
 
 export default function Header() {
@@ -38,14 +36,14 @@ export default function Header() {
   }, [prevScrollPos]);
 
   return (
-    <header className="mx-auto backdrop-blur-xs left-1/2 -translate-x-1/2 fixed w-full z-[5] md:px-6 py-3 px-2 md:p-4">
+    <header className="mx-auto backdrop-blur-xs left-1/2 -translate-x-1/2 fixed w-full z-[5] md:px-6 py-3 px-2 md:p-2">
       <div className="flex w-full shrink-0 items-center justify-between relative">
         {/* Left Section */}
         <div className="flex sm:gap-2 gap-1">
-          <div className="md:block hidden relative lg:w-[250px] sm:w-[120px]">
+          {/* <div className="md:block hidden relative lg:w-[250px] sm:w-[120px]">
             <Input className="pr-9 bg-background" placeholder="جستجو..." />
             <Search className="absolute right-0 top-0 m-2.5 h-4 w-4 text-muted-foreground" />
-          </div>
+          </div> */}
           <Button
             variant="outline"
             size={"icon"}
@@ -56,7 +54,7 @@ export default function Header() {
           </Button>
           <div className="md:flex hidden sm:gap-2 gap-1">
             <ModeToggle />
-            <ToggleLanguage size={"default"} />
+            {/* <ToggleLanguage size={"default"} /> */}
           </div>
         </div>
         <Link
@@ -69,7 +67,7 @@ export default function Header() {
           </h1>
         </Link>
         {/* Right Section */}
-        <div className="flex gap-2">
+        {/* <div className="flex gap-2">
           <Button className="md:block hidden bg-parch text-white cursor-pointer">
             <span>ورود | ثبت نام</span>
           </Button>
@@ -79,22 +77,22 @@ export default function Header() {
           >
             <LogIn className="block" />
           </Button>
-        </div>
+        </div> */}
       </div>
       <div
-        className={`md:flex hidden w-full shrink-0 items-center gap-8 mt-4 justify-center transition-all duration-300 ${
+        className={`md:flex hidden w-full shrink-0 items-center gap-8 mt-2 justify-center transition-all duration-300 ${
           isScrollingUp ? "opacity-100 h-auto" : "opacity-0 h-0 overflow-hidden"
         }`}
       >
         <Link href={"/contact-us"} className="text-parch-link">
           حمایت از پادکست
         </Link>
-        <Link href={"/contact-us"} className="text-parch-link">
+        {/* <Link href={"/contact-us"} className="text-parch-link">
           همکاری با اسپانسر
         </Link>{" "}
         <Link href={"/contact-us"} className="text-parch-link">
           تماس با ما
-        </Link>{" "}
+        </Link>{" "} */}
         <Link href={"/about-us"} className="text-parch-link">
           درباره ما
         </Link>{" "}

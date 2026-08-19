@@ -25,7 +25,7 @@ export function SubscribeSection() {
               type="email"
               className="sm:min-w-[300px] bg-background border-2 h-10 py-4"
             />
-            <Button className="bg-parch text-white border" size={"lg"}>
+            <Button className="bg-parch text-white border cursor-pointer" size={"lg"}>
               مشترک شوید
               <Mail className="h-4 w-4" />
             </Button>
